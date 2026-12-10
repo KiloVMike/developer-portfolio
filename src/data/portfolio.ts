@@ -118,7 +118,6 @@ export const profile = {
   role: 'MERN Stack Developer',
   location: 'Remote / open to relocation',
   timezone: 'India Standard Time (UTC+5:30)',
-  availability: 'Available for 2026 Internships & Full-Time Roles (Graduating May 2027)',
   expectedGraduation: 'May 2027',
   bio: 'MERN stack developer building web products with React, Node, Express, and MongoDB—plus Python/FastAPI when a product needs AI. I care about clean interfaces, reliable APIs, and shipping things people can actually use.',
   about: [

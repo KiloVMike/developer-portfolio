@@ -148,16 +148,27 @@ export function Work() {
                       ))}
                     </ul>
 
-                    <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+                    <div className="mt-8 flex items-center gap-2 sm:gap-3">
                       {href ? (
                         <a
                           href={href}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 border-b border-line pb-1 font-mono text-[10px] uppercase tracking-[0.18em] transition-colors hover:border-[var(--tone-accent)] sm:text-[11px]"
+                          className="group/primary inline-flex min-h-11 min-w-0 flex-1 items-center justify-start gap-2 rounded-full border border-[var(--tone-tint)] px-3 py-2 text-ink shadow-[0_10px_24px_-20px_rgba(0,0,0,0.5)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--tone-accent)] hover:shadow-[0_16px_30px_-18px_var(--tone-glow)] active:translate-y-0 sm:min-h-12 sm:flex-none sm:gap-2.5 sm:px-5"
+                          style={{
+                            backgroundImage:
+                              'linear-gradient(135deg, color-mix(in srgb, var(--tone-accent) 35%, transparent), color-mix(in srgb, var(--tone-accent) 20%, transparent) 50%, color-mix(in srgb, var(--tone-accent) 5%, transparent))',
+                          }}
                         >
-                          {project.liveUrl ? 'View live site' : 'View code'}
-                          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg border border-[var(--tone-tint)] bg-[var(--tone-tint)] text-[var(--tone-accent)] transition-all duration-300 group-hover/primary:scale-105 group-hover/primary:bg-[var(--tone-accent)] group-hover/primary:text-[#0C0B0A] sm:h-8 sm:w-8">
+                            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                          </span>
+                          <span className="whitespace-nowrap text-[13px] font-semibold tracking-[-0.01em]">
+                            <span className="sm:hidden">{project.liveUrl ? 'Live site' : 'Code'}</span>
+                            <span className="hidden sm:inline">
+                              {project.liveUrl ? 'View live site' : 'View code'}
+                            </span>
+                          </span>
                           <span className="sr-only">(opens in a new tab)</span>
                         </a>
                       ) : null}
@@ -167,10 +178,19 @@ export function Work() {
                           onClick={() => setActiveProject(project)}
                           aria-haspopup="dialog"
                           aria-label={`Read the ${project.title} case study`}
-                          className="inline-flex items-center gap-1.5 border-b border-line pb-1 font-mono text-[10px] uppercase tracking-[0.18em] transition-colors hover:border-[var(--tone-accent)] sm:text-[11px]"
+                          className="group/secondary inline-flex min-h-11 min-w-0 flex-1 items-center justify-start gap-2 rounded-full border border-[var(--tone-tint)] px-3 py-2 text-ink shadow-[0_10px_24px_-20px_rgba(0,0,0,0.5)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--tone-accent)] hover:shadow-[0_16px_30px_-18px_var(--tone-glow)] active:translate-y-0 sm:min-h-12 sm:flex-none sm:gap-2.5 sm:px-5"
+                          style={{
+                            backgroundImage:
+                              'linear-gradient(135deg, color-mix(in srgb, var(--tone-accent) 35%, transparent), color-mix(in srgb, var(--tone-accent) 20%, transparent) 50%, color-mix(in srgb, var(--tone-accent) 5%, transparent))',
+                          }}
                         >
-                          Read case study
-                          <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg border border-[var(--tone-tint)] bg-[var(--tone-tint)] text-[var(--tone-accent)] transition-all duration-300 group-hover/secondary:scale-105 group-hover/secondary:bg-[var(--tone-accent)] group-hover/secondary:text-[#0C0B0A] sm:h-8 sm:w-8">
+                            <BookOpen className="h-4 w-4" aria-hidden="true" />
+                          </span>
+                          <span className="whitespace-nowrap text-[13px] font-semibold tracking-[-0.01em]">
+                            <span className="sm:hidden">Case study</span>
+                            <span className="hidden sm:inline">Read case study</span>
+                          </span>
                         </button>
                       ) : null}
                     </div>

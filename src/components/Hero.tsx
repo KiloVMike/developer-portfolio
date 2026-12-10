@@ -29,10 +29,6 @@ export function Hero() {
         <div className="grid gap-14 lg:grid-cols-12 lg:items-center lg:gap-12">
           <div className="animate-rise-in lg:col-span-7">
             <div className="flex flex-wrap items-center gap-x-4 gap-y-3 font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
-              <span className="inline-flex items-center gap-2 rounded-full border border-line px-3 py-1.5">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#5BC58A]" aria-hidden="true" />
-                {profile.availability}
-              </span>
               <span>{profile.role}</span>
             </div>
 
@@ -170,10 +166,18 @@ export function Hero() {
                     href={profile.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-between rounded-xl border border-line px-3.5 py-2.5 font-mono text-[9px] uppercase tracking-[0.14em] text-muted transition-colors hover:border-accent/50 hover:text-ink"
+                    className="group/social flex items-center gap-2.5 rounded-xl border border-accent/30 bg-gradient-to-br from-accent/35 via-accent/20 to-accent/5 px-3 py-2.5 text-ink shadow-[0_10px_24px_-20px_rgba(0,0,0,0.5)] transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/60 hover:shadow-[0_16px_30px_-18px_rgba(0,0,0,0.45)] active:translate-y-0"
                   >
-                    GitHub
-                    <Github className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-accent/30 bg-accent/15 text-accent transition-all duration-300 group-hover/social:scale-105 group-hover/social:bg-accent group-hover/social:text-[#0C0B0A]">
+                      <Github className="h-4 w-4" aria-hidden="true" />
+                    </span>
+                    <span className="min-w-0 truncate text-[13px] font-semibold tracking-[-0.01em]">
+                      GitHub
+                    </span>
+                    <ArrowUpRight
+                      className="ml-auto hidden h-3.5 w-3.5 shrink-0 text-accent/70 transition-all duration-300 group-hover/social:-translate-y-0.5 group-hover/social:translate-x-0.5 group-hover/social:text-accent sm:block"
+                      aria-hidden="true"
+                    />
                     <span className="sr-only">(opens in a new tab)</span>
                   </a>
 
@@ -181,10 +185,18 @@ export function Hero() {
                     href={profile.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-between rounded-xl border border-line px-3.5 py-2.5 font-mono text-[9px] uppercase tracking-[0.14em] text-muted transition-colors hover:border-accent/50 hover:text-ink"
+                    className="group/social flex items-center gap-2.5 rounded-xl border border-accent/30 bg-gradient-to-br from-accent/35 via-accent/20 to-accent/5 px-3 py-2.5 text-ink shadow-[0_10px_24px_-20px_rgba(0,0,0,0.5)] transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/60 hover:shadow-[0_16px_30px_-18px_rgba(0,0,0,0.45)] active:translate-y-0"
                   >
-                    LinkedIn
-                    <Linkedin className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-accent/30 bg-accent/15 text-accent transition-all duration-300 group-hover/social:scale-105 group-hover/social:bg-accent group-hover/social:text-[#0C0B0A]">
+                      <Linkedin className="h-4 w-4" aria-hidden="true" />
+                    </span>
+                    <span className="min-w-0 truncate text-[13px] font-semibold tracking-[-0.01em]">
+                      LinkedIn
+                    </span>
+                    <ArrowUpRight
+                      className="ml-auto hidden h-3.5 w-3.5 shrink-0 text-accent/70 transition-all duration-300 group-hover/social:-translate-y-0.5 group-hover/social:translate-x-0.5 group-hover/social:text-accent sm:block"
+                      aria-hidden="true"
+                    />
                     <span className="sr-only">(opens in a new tab)</span>
                   </a>
                 </div>

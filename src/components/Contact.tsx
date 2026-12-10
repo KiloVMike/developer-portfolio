@@ -94,7 +94,7 @@ export function Contact() {
             </div>
 
             <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-[#F4F1E7]/40">
-              {profile.location} · {profile.availability}
+              {profile.location}
             </p>
           </div>
 
