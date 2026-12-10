@@ -1,0 +1,204 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-rgb: 246 243 237;
+    --surface-rgb: 255 253 249;
+    --surface-2-rgb: 236 231 222;
+    --text-rgb: 18 17 15;
+    --muted-rgb: 108 101 92;
+    --border-rgb: 213 206 195;
+    --accent-rgb: 184 112 46;
+    --accent-contrast-rgb: 18 17 15;
+    --shadow-rgb: 18 17 15;
+
+    --bg: rgb(var(--bg-rgb));
+    --surface: rgb(var(--surface-rgb));
+    --surface-2: rgb(var(--surface-2-rgb));
+    --text: rgb(var(--text-rgb));
+    --muted: rgb(var(--muted-rgb));
+    --border: rgb(var(--border-rgb));
+    --accent: rgb(var(--accent-rgb));
+    --accent-contrast: rgb(var(--accent-contrast-rgb));
+    --accent-soft: rgba(184, 112, 46, 0.14);
+  }
+
+  [data-theme='dark'] {
+    --bg-rgb: 12 11 10;
+    --surface-rgb: 20 18 16;
+    --surface-2-rgb: 29 26 23;
+    --text-rgb: 245 241 235;
+    --muted-rgb: 166 158 147;
+    --border-rgb: 55 50 44;
+    --accent-rgb: 214 154 94;
+    --accent-contrast-rgb: 12 11 10;
+    --shadow-rgb: 0 0 0;
+
+    --accent-soft: rgba(214, 154, 94, 0.16);
+  }
+
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    min-height: 100dvh;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-contrast);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  a,
+  button,
+  input,
+  textarea,
+  select {
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--bg);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--border);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-page px-5 sm:px-8;
+  }
+
+  .section-y {
+    @apply py-20 sm:py-24 lg:py-28;
+  }
+
+  .label {
+    @apply font-mono text-[10px] font-normal uppercase tracking-[0.2em] text-muted sm:text-[11px];
+  }
+
+  .display {
+    @apply font-sans font-bold leading-[0.94] tracking-[-0.05em];
+  }
+
+  .script {
+    @apply font-serif font-medium italic tracking-[-0.03em] text-accent;
+  }
+
+  .btn {
+    @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-full border px-5 py-2.5 text-[13px] font-semibold transition-all duration-200;
+  }
+
+  .btn-primary {
+    @apply border-ink bg-ink text-paper;
+  }
+
+  .btn-primary:hover {
+    @apply opacity-90;
+  }
+
+  .btn-accent {
+    @apply border-accent bg-accent text-onaccent;
+  }
+
+  .btn-accent:hover {
+    @apply opacity-90;
+  }
+
+  .btn-copper {
+    @apply border-[#D69A5E] bg-[#D69A5E] text-[#0C0B0A];
+  }
+
+  .btn-copper:hover {
+    @apply opacity-90;
+  }
+
+  .btn-outline {
+    @apply border-line bg-transparent text-ink;
+  }
+
+  .btn-outline:hover {
+    @apply border-ink;
+  }
+
+  .field {
+    @apply w-full rounded-xl border border-line bg-paper px-4 py-3 text-sm text-ink transition-colors placeholder:text-muted/60 focus:border-accent focus:outline-none;
+  }
+
+  .hairline {
+    @apply border-t border-ink/20;
+  }
+}
+
+@layer utilities {
+  .skip-link {
+    position: fixed;
+    top: 0.75rem;
+    left: 1rem;
+    z-index: 130;
+    transform: translateY(-160%);
+    border-radius: 999px;
+    border: 1px solid var(--accent);
+    padding: 0.65rem 1.1rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    background: var(--accent);
+    color: var(--accent-contrast);
+    transition: transform 0.2s ease;
+  }
+
+  .skip-link:focus {
+    transform: translateY(0);
+  }
+
+  .text-pretty-balance {
+    text-wrap: balance;
+  }
+}
